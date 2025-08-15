@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaSuite — Premium Digital Products & Subscriptions</title>
+  <meta name="description" content="Sell digital products and subscriptions with a polished, high-converting checkout. Modern UI, secure payments, and customer dashboard.">
+  <meta name="theme-color" content="#0d6efd">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NovaSuite — Premium Digital Products & Subscriptions">
+  <meta property="og:description" content="Modern Bootstrap SaaS landing with pricing, checkout, and dashboard.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="https://via.placeholder.com/180">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://via.placeholder.com/32">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://via.placeholder.com/16">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <style>
+    :root {
+      --brand: #3a86ff;
+      --brand-hover: #2667cc;
+      --brand-light: rgba(58, 134, 255, 0.1);
+      --bg-dark: #0a1220;
+      --bg-soft: #0f1e33;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8f9fa;
+      --text-secondary: #adb5bd;
+      --text-muted: #fff;
+      --gradient: linear-gradient(135deg, #3a86ff 0%, #8338ec 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3);
+      --shadow-brand: 0 10px 20px rgba(58, 134, 255, 0.25);
+      --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+      --border-radius: 12px;
+      --border-radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6,
+    .h1, .h2, .h3, .h4, .h5, .h6 {
+      font-weight: 700;
+      line-height: 1.2;
+      color: white;
+    }
+
+    .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-weight: 400;
+      font-size: 1.25rem;
+    }
+
+    /* Links */
+    a {
+      color: var(--brand);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    a:hover {
+      color: white;
+    }
+
+    /* Buttons */
+    .btn {
+      font-weight: 600;
+      border-radius: var(--border-radius-sm);
+      padding: 0.5rem 1.25rem;
+      transition: var(--transition);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-lg {
+      padding: 0.75rem 1.5rem;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .btn-brand {
+      background: var(--gradient);
+      border: none;
+      color: white;
+      box-shadow: var(--shadow-brand);
+    }
+
+    .btn-brand:hover {
+      background: var(--gradient);
+      color: white;
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+
+    /* Navbar */
+    .navbar {
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(9, 14, 24, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 1rem 0;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      padding: 0.5rem 0;
+      backdrop-filter: saturate(1.8) blur(16px);
+      background: rgba(9, 14, 24, 0.95);
+      box-shadow: var(--shadow-md);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .navbar-brand i {
+      font-size: 1.1em;
+      margin-right: 0.5rem;
+      color: var(--brand);
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+      color: white;
+    }
+
+    .nav-link.active {
+      color: white;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 0 6rem;
+      background: 
+        radial-gradient(1200px 600px at 10% -10%, rgba(58, 134, 255, 0.25), transparent 60%),
+        radial-gradient(1000px 500px at 90% 0%, rgba(131, 56, 236, 0.2), transparent 60%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(10, 18, 32, 0.8) 0%, transparent 100%);
+      z-index: -1;
+    }
+
+    /* Badges */
+    .badge {
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 0.35em 0.75em;
+    }
+
+    .badge-soft {
+      background: rgba(58, 134, 255, 0.15);
+      color: #bcd4ff;
+      border: 1px solid rgba(58, 134, 255, 0.25);
+    }
+
+    .badge-cta {
+      background: rgba(25, 135, 84, 0.15);
+      border: 1px solid rgba(25, 135, 84, 0.35);
+      color: #9be6c1;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-pricing {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-pricing.popular {
+      border: 1px solid rgba(58, 134, 255, 0.35);
+      box-shadow: 0 20px 40px rgba(58, 134, 255, 0.15);
+    }
+
+    .card-pricing.popular::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: 0;
+      right: 1.5rem;
+      transform: translateY(-50%);
+      background: var(--gradient);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      z-index: 2;
+    }
+
+    /* Feature icons */
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--border-radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--brand);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--gradient);
+      border-radius: 3px;
+    }
+
+    /* Backgrounds */
+    .bg-soft {
+      background: var(--bg-soft);
+    }
+
+    /* Pricing toggle */
+    .toggle-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      padding: 0.35rem;
+      display: inline-flex;
+      gap: 0.25rem;
+      align-items: center;
+    }
+
+    .toggle-pill .pill {
+      background: white;
+      color: black;
+      border-radius: 40px;
+      padding: 0.35rem 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .toggle-pill .ghost {
+      padding: 0.35rem 0.85rem;
+      opacity: 0.7;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .toggle-pill .ghost:hover {
+      opacity: 1;
+    }
+
+    /* Lists */
+    .list-check {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .list-check li {
+      position: relative;
+      padding-left: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .list-check li::before {
+      content: '\F26E';
+      font-family: bootstrap-icons;
+      position: absolute;
+      left: 0;
+      color: #86efac;
+    }
+
+    .list-check.x li::before {
+      content: '\F62A';
+      color: #ef4444;
+    }
+
+    /* Tables */
+    .table-transparent > :not(caption) > * > * {
+      background: transparent !important;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Cookie banner */
+    .cookie {
+      position: fixed;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1080;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(9, 16, 24, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: var(--border-radius);
+      padding: 1rem;
+      max-width: 100%;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .cookie.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #091018;
+      padding: 3rem 0;
+    }
+
+    /* Utility classes */
+    .text-gradient {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hover-scale {
+      transition: var(--transition);
+    }
+
+    .hover-scale:hover {
+      transform: scale(1.03);
+    }
+
+    .opacity-75 {
+      opacity: 0.75;
+    }
+
+    .opacity-50 {
+      opacity: 0.5;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 991.98px) {
+      .section {
+        padding: 4rem 0;
+      }
+      
+      .hero {
+        padding: 6rem 0 4rem;
+      }
+      
+      .display-4 {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .section {
+        padding: 3rem 0;
+      }
+      
+      .hero {
+        padding: 5rem 0 3rem;
+      }
+      
+      .display-4 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-stars"></i>NovaSuite
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+        <li class="nav-item ms-lg-2">
+          <button class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#signinModal">
+            <i class="bi bi-person me-1"></i> Sign in
+          </button>
+        </li>
+        <li class="nav-item ms-lg-1">
+          <a href="#pricing" class="btn btn-sm btn-brand">
+            <i class="bi bi-lightning-charge me-1"></i> Start Free Trial
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <span class="badge badge-soft rounded-pill mb-3">
+          <i class="bi bi-shield-lock me-1"></i> Secure Checkout • Instant Delivery
+        </span>
+        <h1 class="display-4 fw-bold mb-4">
+          Sell Digital Products & <span class="text-gradient">Subscriptions</span> with Confidence
+        </h1>
+        <p class="lead mb-4">
+          A premium, conversion-tuned template. Accept payments, deliver downloads, and manage subscribers — all in a smooth, modern UI.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <a href="#pricing" class="btn btn-brand btn-lg">
+            <i class="bi bi-bag-check me-1"></i> View Pricing
+          </a>
+          <a href="#features" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-play-circle me-1"></i> See Demo
+          </a>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="d-flex">
+            <div class="position-relative" style="width: 32px; margin-right: -8px;">
+              <img src="https://randomuser.me/api/portraits/women/12.jpg" class="rounded-circle border border-2 border-dark" width="32" height="32" alt="User">
+            </div>
+            <div class="position-relative" style="width: 32px; margin-right: -8px;">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle border border-2 border-dark" width="32" height="32" alt="User">
+            </div>
+            <div class="position-relative" style="width: 32px; margin-right: -8px;">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-circle border border-2 border-dark" width="32" height="32" alt="User">
+            </div>
+          </div>
+          <div class="small text">
+            Join <span class="text-white">4,200+</span> creators growing with NovaSuite
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="card p-3 p-md-4 hover-scale">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="feature-icon">
+                <i class="bi bi-cloud-arrow-down"></i>
+              </div>
+              <div>
+                <div class="text-white">Instant Product Delivery</div>
+                <div class="small text-white">Links unlock after successful payment</div>
+              </div>
+            </div>
+            <span class="badge badge-cta">99.99% uptime</span>
+          </div>
+          <hr class="border-secondary opacity-45">
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <div class="p-3 rounded-3 border border-secondary opacity-45 h-100">
+                <div class="small text-white">Total Revenue</div>
+                <div class="h4 mb-0">$128,420</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded-3 border border-secondary opacity-45 h-100">
+                <div class="small text-white">Active Subscribers</div>
+                <div class="h4 mb-0">4,219</div>
+              </div>
+            </div>
+          </div>
+          <div class="small text-white">
+            Demo metrics. Wire your analytics (Plausible/GA) for real data.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust logos -->
+    <div class="trust-logos text-center mt-5 pt-4" data-aos="fade-up" data-aos-delay="300">
+      <div class="small text-secondary mb-3">Trusted by creators & teams at</div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-4 col-md-2">
+          <img class="img-fluid" width="120" height="40" alt="Brand" src="https://dummyimage.com/240x80/3a86ff/ffffff&text=ACME" loading="lazy">
+        </div>
+        <div class="col-4 col-md-2">
+          <img class="img-fluid" width="120" height="40" alt="Brand" src="https://dummyimage.com/240x80/3a86ff/ffffff&text=QUANTA" loading="lazy">
+        </div>
+        <div class="col-4 col-md-2">
+          <img class="img-fluid" width="120" height="40" alt="Brand" src="https://dummyimage.com/240x80/3a86ff/ffffff&text=PIXEL" loading="lazy">
+        </div>
+        <div class="col-4 col-md-2">
+          <img class="img-fluid" width="120" height="40" alt="Brand" src="https://dummyimage.com/240x80/3a86ff/ffffff&text=ZENCO" loading="lazy">
+        </div>
+        <div class="col-4 col-md-2">
+          <img class="img-fluid" width="120" height="40" alt="Brand" src="https://dummyimage.com/240x80/3a86ff/ffffff&text=OMNI" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="badge badge-soft rounded-pill mb-3">Why choose NovaSuite?</span>
+      <h2 class="mb-3">Built for <span class="text-gradient">High Conversion</span></h2>
+      <p class="text-secondary mx-auto" style="max-width: 600px;">Everything you need to sell courses, licenses, downloads, or API access with the highest conversion rates in the industry.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex gap-3 mb-3">
+              <div class="feature-icon">
+                <i class="bi bi-credit-card-2-front"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Global Payments</h5>
+                <p class="text-secondary mb-0">Stripe/PayPal/Paddle ready. Taxes, VAT, and invoices supported.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex gap-3 mb-3">
+              <div class="feature-icon">
+                <i class="bi bi-lock"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Secure Delivery</h5>
+                <p class="text-secondary mb-0">Webhook-gated download links and license keys after payment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex gap-3 mb-3">
+              <div class="feature-icon">
+                <i class="bi bi-graph-up-arrow"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Analytics-Ready</h5>
+                <p class="text-secondary mb-0">Plug in GA4/Plausible. Track MRR, churn, LTV, and cohorts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex gap-3 mb-3">
+              <div class="feature-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Customer Portal</h5>
+                <p class="text-secondary mb-0">Users manage subscriptions, invoices, and downloads easily.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex gap-3 mb-3">
+              <div class="feature-icon">
+                <i class="bi bi-lightning-charge"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Fast & Responsive</h5>
+                <p class="text-secondary mb-0">Lighthouse-friendly. Mobile-first design, instant navigation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="350">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex gap-3 mb-3">
+              <div class="feature-icon">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Compliance-Aware</h5>
+                <p class="text-secondary mb-0">GDPR cookie banner & policy links included. Easy to adapt.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section bg-soft">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="badge badge-soft rounded-pill mb-3">Simple pricing</span>
+      <h2 class="mb-3">Choose Your <span class="text-gradient">Plan</span></h2>
+      <p class="text-secondary mx-auto" style="max-width: 600px;">Switch between monthly and annual to save more. No hidden fees, cancel anytime.</p>
+      
+      <div class="toggle-pill mt-3" role="group" aria-label="Billing cycle" data-aos="fade-up" data-aos-delay="100">
+        <button id="btnMonthly" class="ghost btn btn-sm" type="button">Monthly</button>
+        <span class="pill small" id="billingPill">Annual <span class="ms-1 badge bg-success bg-opacity-10 text-success border border-success border-opacity-10">Save 20%</span></span>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      <!-- Starter -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card card-pricing h-100">
+          <div class="card-body p-4 d-flex flex-column">
+            <h5 class="fw-bold">Starter</h5>
+            <p class="text-secondary">For solo creators launching their first product.</p>
+            <div class="d-flex align-items-baseline gap-1 my-3">
+              <span class="h2 fw-bold price" data-monthly="9" data-annual="7">$7</span>
+              <span class="text-secondary">/mo</span>
+            </div>
+            <ul class="list-check flex-grow-1 mb-4 text-white">
+              <li class="my-2 text-white">1 product</li>
+              <li class="my-2 text-white">500 downloads/mo</li>
+              <li class="my-2 text-white">Email support</li>
+              <li class="my-2 text-white">Team seats</li>
+            </ul>
+            <button class="btn btn-outline-light w-100 mt-auto checkout-btn"
+                    data-price-id="price_starter_monthly"
+                    data-annual-id="price_starter_annual">
+              Get Started
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pro -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="card card-pricing popular h-100">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-bold">Pro</h5>
+              <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-10">Popular</span>
+            </div>
+            <p class="text-secondary">For growing stores and small teams.</p>
+            <div class="d-flex align-items-baseline gap-1 my-3">
+              <span class="h2 fw-bold price" data-monthly="29" data-annual="23">$23</span>
+              <span class="text-secondary">/mo</span>
+            </div>
+            <ul class="list-check flex-grow-1 mb-4">
+              <li class="my-2 text-white">10 products</li>
+              <li class="my-2 text-white">10k downloads/mo</li>
+              <li class="my-2 text-white">3 team seats</li>
+              <li class="my-2 text-white">Priority support</li>
+            </ul>
+            <button class="btn btn-brand w-100 mt-auto checkout-btn"
+                    data-price-id="price_pro_monthly"
+                    data-annual-id="price_pro_annual">
+              Upgrade to Pro
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card card-pricing h-100">
+          <div class="card-body p-4 d-flex flex-column">
+            <h5 class="fw-bold">Business</h5>
+            <p class="text-secondary">For serious sellers that need scale.</p>
+            <div class="d-flex align-items-baseline gap-1 my-3">
+              <span class="h2 fw-bold price" data-monthly="99" data-annual="79">$79</span>
+              <span class="text-secondary">/mo</span>
+            </div>
+            <ul class="list-check flex-grow-1 mb-4">
+              <li class="my-2 text-white">Unlimited products</li>
+              <li class="my-2 text-white">100k downloads/mo</li>
+              <li class="my-2 text-white">SSO + seats</li>
+              <li class="my-2 text-white">24/7 support</li>
+            </ul>
+            <button class="btn btn-outline-light w-100 mt-auto checkout-btn"
+                    data-price-id="price_business_monthly"
+                    data-annual-id="price_business_annual">
+              Contact Sales
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-secondary small mt-4" data-aos="fade-up">
+      Prices in USD. Taxes may apply. <a href="#" class="text-decoration-underline">See full feature comparison</a>
+    </p>
+  </div>
+</section>
+
+<!-- PRODUCT GRID -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="badge badge-soft rounded-pill mb-3">Digital products</span>
+      <h2 class="mb-3">What You Can <span class="text-gradient">Sell</span></h2>
+      <p class="text-secondary mx-auto" style="max-width: 600px;">Courses, templates, licenses, plugins, or API credits with our optimized checkout flow.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Product card -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card h-100 hover-scale">
+          <div class="position-relative overflow-hidden" style="padding-top: 56.25%;">
+            <img class="position-absolute top-0 start-0 w-100 h-100 object-cover" src="chatgpt.jpg" alt="Course Bundle" loading="lazy">
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-semibold mb-0">AI Prompt Engineering Masterclass</h5>
+              <span class="badge bg-success bg-opacity-10 text-success">New</span>
+            </div>
+            <p class="text-secondary flex-grow-1">12+ hours of lessons, projects, and cheat sheets.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="fw-bold text-white">$79</span>
+                <span class="text-decoration-line-through text-secondary small ms-2">$129</span>
+              </div>
+              <button class="btn btn-sm btn-outline-light buy-once"
+                      data-download="https://example.com/downloads/prompt-masterclass.zip">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Repeatable product cards -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="card h-100 hover-scale">
+          <div class="position-relative overflow-hidden" style="padding-top: 56.25%;">
+            <img class="position-absolute top-0 start-0 w-100 h-100 object-cover" src="chatgpt.jpg" alt="SaaS Template" loading="lazy">
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="fw-semibold mb-2">SaaS Starter Kit (Next.js + Stripe)</h5>
+            <p class="text-secondary flex-grow-1">Production-ready auth, billing, and UI components.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold">$129</span>
+              <button class="btn btn-sm btn-outline-light buy-once"
+                      data-download="https://example.com/downloads/saas-starter.zip">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card h-100 hover-scale">
+          <div class="position-relative overflow-hidden" style="padding-top: 56.25%;">
+            <img class="position-absolute top-0 start-0 w-100 h-100 object-cover" src="chatgpt.jpg" alt="Plugin License" loading="lazy">
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="fw-semibold mb-2">Pro UI Components License</h5>
+            <p class="text-secondary flex-grow-1">150+ polished components for Bootstrap/React.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold">$59</span>
+              <button class="btn btn-sm btn-outline-light buy-once"
+                      data-download="https://example.com/downloads/ui-components.zip">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="#" class="btn btn-outline-light">
+        <i class="bi bi-arrow-right me-1"></i> View all products
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD (marketing preview) -->
+<section id="dashboard" class="section bg-soft">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="badge badge-soft rounded-pill mb-3">Customer portal</span>
+        <h2 class="mb-4">Beautiful <span class="text-gradient">Dashboard</span> Experience</h2>
+        <p class="text-secondary mb-4">After purchase, customers can manage subscriptions, view invoices, and access downloads anytime with our intuitive interface.</p>
+        <ul class="list-check mb-4">
+          <li class="my-2">Update payment method</li>
+          <li class="my-2">Upgrade/downgrade plans</li>
+          <li class="my-2">Download files & license keys</li>
+          <li class="my-2">View billing history</li>
+        </ul>
+        <button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#dashboardModal">
+          <i class="bi bi-eye me-1"></i> Preview Dashboard
+        </button>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="card p-3 p-md-4 hover-scale">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" width="48" height="48" class="rounded-circle" alt="User">
+              <div>
+                <div class="fw-semibold">Sarah Johnson</div>
+                <div class="small text-secondary">sarah@example.com</div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline-light">
+              <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </div>
+          
+          <table class="table table-sm table-transparent mb-0">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Status</th>
+                <th>Next Bill</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pro Plan</td>
+                <td><span class="badge text-bg-success">Active</span></td>
+                <td>Oct 12, 2025</td>
+                <td class="text-end"><a href="#" class="text-decoration-underline">Manage</a></td>
+              </tr>
+              <tr>
+                <td>UI Pack</td>
+                <td><span class="badge text-bg-secondary">One-time</span></td>
+                <td>—</td>
+                <td class="text-end"><a href="#" class="text-decoration-underline">Download</a></td>
+              </tr>
+              <tr>
+                <td>AI Course</td>
+                <td><span class="badge text-bg-secondary">One-time</span></td>
+                <td>—</td>
+                <td class="text-end"><a href="#" class="text-decoration-underline">Download</a></td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="mt-4 pt-2 border-top border-secondary opacity-25">
+            <div class="small text-secondary mb-2">Recent invoices</div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="small">Sep 12, 2025</div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="small">$23.00</span>
+                <a href="#" class="small text-decoration-underline">PDF</a>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="small">Aug 12, 2025</div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="small">$23.00</span>
+                <a href="#" class="small text-decoration-underline">PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <small class="text-secondary">Mock data for preview purposes.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="badge badge-soft rounded-pill mb-3">Testimonials</span>
+      <h2 class="mb-3">Trusted by <span class="text-gradient">Creators</span> Worldwide</h2>
+      <p class="text-secondary mx-auto" style="max-width: 600px;">Join thousands of creators who've scaled their digital product business with NovaSuite.</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img src="https://randomuser.me/api/portraits/women/32.jpg" width="48" height="48" class="rounded-circle" alt="User">
+              <div>
+                <div class="fw-semibold">Maria Rodriguez</div>
+                <div class="small text-secondary">Online Course Creator</div>
+              </div>
+            </div>
+            <div class="text-secondary mb-0">
+              "NovaSuite helped me 3x my course sales with their beautiful checkout flow. The customer portal reduced my support tickets by 60%."
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img src="https://randomuser.me/api/portraits/men/22.jpg" width="48" height="48" class="rounded-circle" alt="User">
+              <div>
+                <div class="fw-semibold">James Wilson</div>
+                <div class="small text-secondary">SaaS Founder</div>
+              </div>
+            </div>
+            <div class="text-secondary mb-0">
+              "As a technical founder, I appreciated how easy it was to integrate with our existing stack. The Stripe webhooks worked flawlessly."
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="card h-100 border-0">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img src="https://randomuser.me/api/portraits/women/12.jpg" width="48" height="48" class="rounded-circle" alt="User">
+              <div>
+                <div class="fw-semibold">Sarah Chen</div>
+                <div class="small text-secondary">Digital Product Seller</div>
+              </div>
+            </div>
+            <div class="text-secondary mb-0">
+              "From templates to plugins, NovaSuite handles all my digital products in one place. The analytics integration saved me hours each month."
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="badge badge-soft rounded-pill mb-3">FAQ</span>
+      <h2 class="mb-3">Answers to <span class="text-gradient">Common Questions</span></h2>
+      <p class="text-secondary mx-auto" style="max-width: 600px;">Can't find what you're looking for? <a href="#" class="text-decoration-underline">Contact our support team</a>.</p>
+    </div>
+
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item border-0 mb-3" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="accordion-header" id="q1">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a1">
+            <i class="bi bi-credit-card me-2"></i> How do I connect Stripe/PayPal?
+          </button>
+        </h2>
+        <div id="a1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            Replace each plan button's <code>data-price-id</code> (Stripe) with your actual Price IDs, or link to a Paddle/Gumroad checkout URL. Use webhooks to unlock downloads and update subscription status. We provide detailed documentation for all major payment processors.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3" data-aos="fade-up" data-aos-delay="150">
+        <h2 class="accordion-header" id="q2">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">
+            <i class="bi bi-cash-coin me-2"></i> Do you support EU VAT or GST?
+          </button>
+        </h2>
+        <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            Yes—Stripe Tax or Paddle handles collection/remittance automatically. You only need to enable it in your payment dashboard. NovaSuite will display tax-inclusive prices based on the customer's location.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3" data-aos="fade-up" data-aos-delay="200">
+        <h2 class="accordion-header" id="q3">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">
+            <i class="bi bi-cloud-arrow-down me-2"></i> How are files delivered?
+          </button>
+        </h2>
+        <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            On successful payment webhook, generate a signed URL (e.g., AWS S3 pre-signed) and email it to the buyer and show it in the dashboard. For larger files, we recommend using a CDN or dedicated file delivery service like Upload.io.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3" data-aos="fade-up" data-aos-delay="250">
+        <h2 class="accordion-header" id="q4">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4">
+            <i class="bi bi-calendar-x me-2"></i> Can I cancel anytime?
+          </button>
+        </h2>
+        <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            Absolutely. Customers can cancel from the dashboard; access remains until the end of the billing period. We also support prorated refunds if configured in your payment processor.
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item border-0" data-aos="fade-up" data-aos-delay="300">
+        <h2 class="accordion-header" id="q5">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5">
+            <i class="bi bi-code-square me-2"></i> Is there an API available?
+          </button>
+        </h2>
+        <div id="a5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-secondary">
+            Yes! NovaSuite provides a RESTful API for managing products, subscriptions, and customers programmatically. All Business plans include API access, and Pro plans can enable it as an add-on.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section bg-soft text-center">
+  <div class="container">
+    <div data-aos="fade-up">
+      <h2 class="fw-bold mb-4">Ready to <span class="text-gradient">launch</span>?</h2>
+      <p class="text-secondary mb-4 mx-auto" style="max-width: 600px;">Hook up payments and start selling today. Your first 14 days are free—no credit card required.</p>
+      <a href="#pricing" class="btn btn-brand btn-lg px-4">
+        <i class="bi bi-rocket-takeoff me-1"></i> Get Started
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <a class="navbar-brand mb-3" href="#">
+          <i class="bi bi-stars"></i>NovaSuite
+        </a>
+        <p class="text-secondary mb-4">Premium digital product platform for creators and businesses.</p>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-secondary hover-scale"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-secondary hover-scale"><i class="bi bi-github"></i></a>
+          <a href="#" class="text-secondary hover-scale"><i class="bi bi-discord"></i></a>
+          <a href="#" class="text-secondary hover-scale"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      
+      <div class="col-6 col-lg-2" data-aos="fade-up" data-aos-delay="100">
+        <h6 class="text-white mb-3">Product</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#" class="text-secondary">Features</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Pricing</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Examples</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Updates</a></li>
+        </ul>
+      </div>
+      
+      <div class="col-6 col-lg-2" data-aos="fade-up" data-aos-delay="150">
+        <h6 class="text-white mb-3">Resources</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#" class="text-secondary">Documentation</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Guides</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Blog</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Support</a></li>
+        </ul>
+      </div>
+      
+      <div class="col-6 col-lg-2" data-aos="fade-up" data-aos-delay="200">
+        <h6 class="text-white mb-3">Company</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#" class="text-secondary">About</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Careers</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Press</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="col-6 col-lg-2" data-aos="fade-up" data-aos-delay="250">
+        <h6 class="text-white mb-3">Legal</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#" class="text-secondary">Privacy</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Terms</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Refunds</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <hr class="border-secondary opacity-25 my-4">
+    
+    <div class="row align-items-center">
+      <div class="col-md-6 small text-secondary">
+        © <span id="year"></span> NovaSuite. All rights reserved.
+      </div>
+      <div class="col-md-6 text-md-end small">
+        <span class="text-secondary">Made with <i class="bi bi-heart-fill text-danger"></i> for creators</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sign-in Modal -->
+<div class="modal fade" id="signinModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border border-secondary">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title">Sign in</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <form onsubmit="event.preventDefault(); alert('Hook this to your auth backend (NextAuth, JWT, etc.)');">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control bg-dark text-white border-secondary" required placeholder="you@domain.com">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control bg-dark text-white border-secondary" required placeholder="••••••••">
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember me</label>
+            </div>
+            <a href="#" class="small text-decoration-underline">Forgot password?</a>
+          </div>
+          <button class="btn btn-brand w-100 mb-3">Continue</button>
+          <div class="text-center small text-secondary">
+            Don't have an account? <a href="#" class="text-decoration-underline">Sign up</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard Modal -->
+<div class="modal fade" id="dashboardModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border border-secondary">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title">Customer Portal</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 border-secondary opacity-25">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <div class="small text-secondary">Plan</div>
+                  <div class="fw-semibold">Pro (Annual)</div>
+                </div>
+                <span class="badge text-bg-success">Active</span>
+              </div>
+              <div class="small text-secondary mb-3">Next billing date: Oct 12, 2025</div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-light btn-sm flex-grow-1">Manage Billing</button>
+                <button class="btn btn-outline-light btn-sm flex-grow-1">Cancel Plan</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 border-secondary opacity-25">
+              <div class="small text-secondary mb-2">Downloads</div>
+              <ul class="small mb-0">
+                <li class="mb-2"><a href="#" class="text-decoration-underline">SaaS Starter Kit.zip</a> — license key: <code>XXXX-XXXX-XXXX</code></li>
+                <li><a href="#" class="text-decoration-underline">UI Pack.zip</a> — version 2.1.0</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-4">
+          <h6 class="mb-3">Billing history</h6>
+          <div class="table-responsive">
+            <table class="table table-sm table-transparent mb-0">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sep 12, 2025</td>
+                  <td>Pro Plan (Annual)</td>
+                  <td>$23.00</td>
+                  <td class="text-end"><a href="#" class="text-decoration-underline">PDF</a></td>
+                </tr>
+                <tr>
+                  <td>Aug 12, 2025</td>
+                  <td>Pro Plan (Annual)</td>
+                  <td>$23.00</td>
+                  <td class="text-end"><a href="#" class="text-decoration-underline">PDF</a></td>
+                </tr>
+                <tr>
+                  <td>Jul 12, 2025</td>
+                  <td>UI Pack License</td>
+                  <td>$59.00</td>
+                  <td class="text-end"><a href="#" class="text-decoration-underline">PDF</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <small class="text-secondary d-block mt-3">Demo only. Replace with your real customer portal.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cookie Modal / Banner -->
+<div class="modal fade" id="cookieModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border border-secondary">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title">Cookie preferences</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <p class="small text-secondary mb-3">We use cookies to provide essential functionality and analyze site usage. You can update your preferences anytime.</p>
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" id="essentialCookies" checked disabled>
+          <label class="form-check-label" for="essentialCookies">Essential cookies</label>
+          <div class="form-text">Required for the site to function</div>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="analyticsCookies" checked>
+          <label class="form-check-label" for="analyticsCookies">Analytics cookies</label>
+          <div class="form-text">Help us improve our services</div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button class="btn btn-outline-light" data-bs-dismiss="modal">Save preferences</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cookieBanner" class="cookie rounded-3 p-3">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+    <div class="small">
+      We use cookies to improve your experience. By continuing, you agree to our <a href="#" class="text-decoration-underline">Cookie Policy</a>.
+    </div>
+    <div class="d-flex gap-2">
+      <button id="cookieDecline" class="btn btn-outline-light btn-sm">Decline</button>
+      <button id="cookieAccept" class="btn btn-brand btn-sm">Accept</button>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal (purchase/download) -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border border-secondary">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-success"></i> You're all set!
+        </h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <p class="mb-3">Your purchase is confirmed. A receipt has been emailed to you.</p>
+        <div class="alert alert-dark border-secondary mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-cloud-arrow-down-fill text-brand"></i>
+            <div>
+              <div class="fw-semibold">Your download is ready</div>
+              <div class="small text-secondary">AI Prompt Engineering Masterclass.zip (2.4 GB)</div>
+            </div>
+          </div>
+        </div>
+        <div class="small text-secondary mb-3">Your download will start now. If it doesn't, use the link below:</div>
+        <a id="downloadLink" href="#" class="btn btn-outline-light w-100 text-start d-flex align-items-center justify-content-between">
+          <span>Download manually</span>
+          <i class="bi bi-download"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS animation
+  AOS.init({
+    duration: 600,
+    easing: 'ease-out-quad',
+    once: true,
+    offset: 50
+  });
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Navbar scroll effect
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Pricing toggle (Annual default)
+  let annual = true;
+  function updatePrices() {
+    document.querySelectorAll('.price').forEach(el => {
+      const m = el.getAttribute('data-monthly');
+      const a = el.getAttribute('data-annual');
+      el.textContent = '$' + (annual ? a : m);
+    });
+    document.getElementById('billingPill').innerHTML = annual
+      ? 'Annual <span class="ms-1 badge bg-success bg-opacity-10 text-success border border-success border-opacity-10">Save 20%</span>'
+      : 'Monthly';
+  }
+  updatePrices();
+  document.getElementById('btnMonthly').addEventListener('click', () => {
+    annual = !annual;
+    updatePrices();
+  });
+
+  // Checkout button handler (Stripe/Paddle placeholders)
+  document.querySelectorAll('.checkout-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const monthlyId = btn.getAttribute('data-price-id');
+      const annualId = btn.getAttribute('data-annual-id');
+      const priceId = annual ? annualId : monthlyId;
+
+      // TODO: Replace with your real checkout redirect
+      // Example: window.location.href = `/create-checkout-session?price=${priceId}`;
+      alert(`Redirecting to checkout for: ${priceId}`);
+    });
+  });
+
+  // One-time product purchase (simulate successful webhook)
+  const successModal = new bootstrap.Modal('#successModal');
+  document.querySelectorAll('.buy-once').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const url = btn.getAttribute('data-download');
+      // In production: redirect to your payment link.
+      // After payment webhook: show portal & serve signed URL.
+      document.getElementById('downloadLink').setAttribute('href', url);
+      successModal.show();
+      setTimeout(() => { window.open(url, '_blank'); }, 800);
+    });
+  });
+
+  // Minimal cookie consent
+  const cookieKey = 'nova_cookie_consent';
+  const banner = document.getElementById('cookieBanner');
+  
+  // Show banner if no consent yet
+  if (!localStorage.getItem(cookieKey)) {
+    setTimeout(() => {
+      banner.classList.add('show');
+    }, 1000);
+  }
+  
+  document.getElementById('cookieAccept').onclick = () => { 
+    localStorage.setItem(cookieKey, 'yes'); 
+    banner.classList.remove('show');
+  };
+  
+  document.getElementById('cookieDecline').onclick = () => { 
+    localStorage.setItem(cookieKey, 'no'); 
+    banner.classList.remove('show');
+  };
+
+  // Accessibility: focus outline only when using keyboard
+  function handleFirstTab(e) {
+    if (e.key === 'Tab') {
+      document.body.classList.add('user-is-tabbing');
+      window.removeEventListener('keydown', handleFirstTab);
+    }
+  }
+  window.addEventListener('keydown', handleFirstTab);
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        window.scrollTo({
+          top: target.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
